@@ -1,0 +1,88 @@
+name: Sync Cydia Repo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sync.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout short repo
+        uses: actions/checkout@v4
+
+      - name: Clone upstream gh-pages
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch gh-pages https://github.com/Criwoma/siriai-repo.git /tmp/upstream
+          rsync -a --delete --exclude='.git' --exclude='.github' /tmp/upstream/ ./
+
+      - name: Rewrite short source name and URLs
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import gzip, bz2, hashlib, time
+          new_base = "https://cdn.jsdelivr.net/gh/Criwoma/c"
+          old_base = "https://cdn.jsdelivr.net/gh/Criwoma/siriai-repo@gh-pages"
+          p = Path("Packages")
+          if p.exists():
+              pkgs = p.read_text(encoding="utf-8", errors="replace").replace(old_base, new_base)
+              p.write_text(pkgs, encoding="utf-8")
+              data = pkgs.encode("utf-8")
+              Path("Packages.gz").write_bytes(gzip.compress(data, mtime=0))
+              Path("Packages.bz2").write_bytes(bz2.compress(data))
+          for fn in ["index.html"]:
+              q = Path(fn)
+              if q.exists():
+                  s = q.read_text(encoding="utf-8", errors="replace").replace(old_base, new_base)
+                  s = s.replace("Siri AI · Cydia 软件源", "Crimowa的源 · Cydia 软件源")
+                  q.write_text(s, encoding="utf-8")
+          if Path("Release").exists():
+              rel = Path("Release").read_text(encoding="utf-8", errors="replace").replace(old_base, new_base)
+              version = "1.2.0"
+              for line in rel.splitlines():
+                  if line.startswith("Version:"):
+                      version = line.split(":", 1)[1].strip()
+                      break
+              lines = [
+                  "Origin: Crimowa的源",
+                  "Label: Crimowa的源",
+                  "Suite: stable",
+                  f"Version: {version}",
+                  "Codename: ios",
+                  "Architectures: iphoneos-arm",
+                  "Components: main",
+                  "Description: Crimowa的源 Cydia Repo",
+                  f"Homepage: {new_base}/",
+                  f"Icon: {new_base}/CydiaIcon.png",
+                  "Date: " + time.strftime("%a, %d %b %Y %H:%M:%S +0000", time.gmtime()),
+              ]
+              for alg, fn in [("MD5Sum", hashlib.md5), ("SHA1", hashlib.sha1), ("SHA256", hashlib.sha256)]:
+                  lines.append(alg + ":")
+                  for f in ["Packages", "Packages.gz", "Packages.bz2"]:
+                      raw = Path(f).read_bytes()
+                      lines.append(f" {fn(raw).hexdigest()} {len(raw)} {f}")
+              Path("Release").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to sync"
+          else
+            git commit -m "Sync Cydia repo from gh-pages"
+            git push
+          fi
