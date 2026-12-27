@@ -1,23 +1,23 @@
 Origin: Crimowa的源
 Label: Crimowa的源
 Suite: stable
-Version: 1.2.0
+Version: 1.4.0
 Codename: ios
 Architectures: iphoneos-arm
 Components: main
 Description: Crimowa的源 Cydia Repo
 Homepage: https://cdn.jsdelivr.net/gh/Criwoma/c/
 Icon: https://cdn.jsdelivr.net/gh/Criwoma/c/CydiaIcon.png
-Date: Sat, 26 Dec 2026 10:05:52 +0000
+Date: Sun, 27 Dec 2026 04:13:52 +0000
 MD5Sum:
- aa7cee4619d88c37de3ceccc621574c8 887 Packages
- 982ef883d9ab636ab3da1cc539adedcc 699 Packages.gz
- e65d9fd3e39273353f98988edcc85cbd 763 Packages.bz2
+ 4c244b9d5d00f7a2632081662ef25e4d 2717 Packages
+ 4a63df0d71f6150c7c217632593716b0 1505 Packages.gz
+ 4d092f1d672753556ae3b2c9ae1cd5a9 1574 Packages.bz2
 SHA1:
- 280404159fa015ef5aaee9afad52fa71957d5ff3 887 Packages
- 8c94b33b063cf8530423639e1aa13cb3d4fb5a04 699 Packages.gz
- 25fe17e5db56b2d06a541aa3f20e62c8231024f4 763 Packages.bz2
+ e03dc98f41b185e1f93a53cd85f4d0aa58c858db 2717 Packages
+ a046881389e25a4c074b130366c37b50dda85a20 1505 Packages.gz
+ 0b2d7f75ca6357f4e834c4068f721ee5267cb504 1574 Packages.bz2
 SHA256:
- 991110bbcb6d11a83476581836bbc245084c2c1237abe0561ac767931ef95010 887 Packages
- 7a55f29acda6b1a566d1817cb49d52bb574ebaa67b26cdf6bd0a3b384c018d0c 699 Packages.gz
- 853676591e643159e2a975a5cfbaa0515e30a74f13d80c8466ee6260e0736e9a 763 Packages.bz2
+ 8427b78be55344ad27f5f5885a74480d08167d36770bf8792974d33573c1e4b6 2717 Packages
+ 98a4823e30f44f62b11135e2aee99e1913b813be306d58689c5ef433d5e7aed7 1505 Packages.gz
+ 9053fb425670e3278106e1fae573b8041ccfa63f7bc6a2b1e407f38648c864b2 1574 Packages.bz2

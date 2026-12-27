@@ -1,18 +1,52 @@
 Package: com.siriai.app
 Name: Siri AI
-Version: 1.2.0
+Version: 1.4.0
 Architecture: iphoneos-arm
-Description: Siri AI 独立应用 - 自带录音和语音识别、聊天问答、多 Token 分组并存（慢响应切换 / 余额不足自动切换）、Token 加密存储与防复制、支持 17 种主流 AI 服务商/协议，内置操作手机与联网搜索技能，可选 feng-30m 与原 TinyStories 15M 两种离线本地模型。
-Homepage: https://cdn.jsdelivr.net/gh/Criwoma/c/
+Description: Siri AI 独立应用（1.4.0）：新增长期记忆（存储在应用数据，AI 可读写但不可删除，支持“记住…”自动写入，用户可在设置中编辑）；新增导入 DeepSeek 导出对话（支持官方 ZIP、conversations.json 及常见 JSON，导入后可继续对话）。同时包含 1.3.0 功能：常规/开发/代码/聊天模式、每对话独立 Workspace、产物页、图标输入栏与喇叭朗读、每 Token 自动重试、自定义模型选择面板、重绘技能与麦克风图标、多行自适应输入框与左边缘侧滑侧边栏。
+Homepage: https://criwoma.github.io/siriai-repo/
 Maintainer: Siri AI
 Author: Siri AI
 Section: Applications
 Depends: firmware (>= 7.0)
-Installed-Size: 1160
-Icon: https://cdn.jsdelivr.net/gh/Criwoma/c/icons/com.siriai.app.png
-Filename: pool/main/c/com.siriai.app/SiriAIApp_1.2.0_iphoneos-arm.deb
-Size: 657738
-MD5sum: 74429887eb07c61b25253ca437b967a5
-SHA1: 16d668787386c819e6df757ae24ea37f3acdfe5f
-SHA256: adb933ca7045cb462f7ac39421c2e226f16aca14d471465adb3620b5497df0f8
+Installed-Size: 2157
+Icon: https://criwoma.github.io/siriai-repo/icons/com.siriai.app.png
+Filename: pool/main/c/com.siriai.app/SiriAIApp_1.4.0_iphoneos-arm.deb
+Size: 1112936
+MD5sum: 144db9437d11f66bec913c1479e9f339
+SHA1: a6a39c7ebb41303ff12de137d1a9d3b0d2b0ebed
+SHA256: a252bc152247a11bb3c524132bad92bcd366d1cdf42603a4aeede2e600ce6096
 
+Package: com.siriai.filescan
+Name: Siri AI 全盘文件插件
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Siri AI 的越狱全盘访问插件：安装后由 root 文件服务（/usr/libexec/siriai-filed）为 Siri AI 提供全盘目录扫描、浏览与删除能力；删除等危险操作仍受应用内审阅模式保护。
+Homepage: https://criwoma.github.io/siriai-repo/
+Maintainer: Siri AI
+Author: Siri AI
+Section: Tweaks
+Depends: firmware (>= 7.0), mobilesubstrate
+Installed-Size: 120
+Icon: https://criwoma.github.io/siriai-repo/icons/com.siriai.app.png
+Filename: pool/main/c/com.siriai.filescan/SiriAIFilePlugin_1.0.0_iphoneos-arm.deb
+Size: 14664
+MD5sum: cf4bf0dfcd6c63fdab66a6b30b721730
+SHA1: f172a9ce80a85f8bbd33c8831a372c04d87b1b0e
+SHA256: 750622682131e73ef817f854ed429e0613104231ae14d46e3fd0d371c4ab241f
+
+Package: com.crimowa.stackedswitcher
+Name: 堆叠后台
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: 把 iOS 7 的应用切换器从平铺卡片改为 iOS 9 风格的堆叠卡片：卡片缩小并前后错叠，应用图标与名称移到卡片上方，隐藏原来的底部图标栏。安装后注销生效。
+Homepage: https://criwoma.github.io/siriai-repo/
+Maintainer: Crimowa
+Author: Crimowa
+Section: Tweaks
+Depends: firmware (>= 7.0), mobilesubstrate
+Installed-Size: 74
+Filename: pool/main/c/com.crimowa.stackedswitcher/StackedSwitcher_1.0.0_iphoneos-arm.deb
+Size: 14638
+MD5sum: feb04d1fb34dae01484a0d6c8fe84ee4
+SHA1: 017a4ab0f77a3f24761c3e5da758c8427cc8ccb3
+SHA256: 5f5d84c5a8e3b1b111c6b940dad5be39548ef24445950a0714721fe8dd9ee636

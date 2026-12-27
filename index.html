@@ -32,14 +32,14 @@
 <body>
 <div class="hero">
   <img src="CydiaIcon.png" alt="Siri AI">
-  <h1>Crimowa的源 · Cydia 软件源</h1>
-  <p>为越狱 iPhone 4S（iOS 7.0.4 / armv7）准备的 Siri AI 独立应用源，当前版本 1.2.0。</p>
+  <h1>Crimowa的源</h1>
+  <p>为越狱 iPhone 4S（iOS 7.0.4 / armv7）准备的 Siri AI 独立应用源，当前版本 1.4.0，并包含新版「堆叠后台」插件。</p>
 </div>
 <div class="wrap">
   <div class="card">
     <h2>软件源地址</h2>
     <div class="url">
-      <code id="repo">https://cdn.jsdelivr.net/gh/Criwoma/c/</code>
+      <code id="repo">https://criwoma.github.io/siriai-repo/</code>
       <button onclick="navigator.clipboard && navigator.clipboard.writeText(document.getElementById('repo').innerText).then(function(){this.innerText='已复制'}.bind(this));">复制</button>
     </div>
   </div>
@@ -48,13 +48,13 @@
     <ol>
       <li>打开 Cydia，进入底部「软件源」。</li>
       <li>点击右上角「编辑」→「添加」，输入上面的软件源地址。</li>
-      <li>刷新后搜索 <b>Siri AI</b>，选择版本 1.2.0 安装。</li>
+      <li>刷新后搜索 <b>Siri AI</b> 安装应用，或搜索 <b>堆叠后台</b> 安装 iOS 9 风格堆叠卡片插件。</li>
     </ol>
   </div>
   <div class="card">
     <h2>当前版本</h2>
     <div class="meta">
-      <div><b>版本</b><span>1.2.0</span></div>
+      <div><b>版本</b><span>1.4.0</span></div>
       <div><b>包标识</b><span>com.siriai.app</span></div>
       <div><b>架构</b><span>iphoneos-arm</span></div>
       <div><b>系统要求</b><span>iOS 7.0 及以上</span></div>
@@ -63,13 +63,17 @@
   <div class="card">
     <h2>这一版更新</h2>
     <ul>
-      <li>新增离线本地模型：<b>feng-30m</b> 与 <b>TinyStories 15M</b> 双模型并存，可分别下载、切换、删除。</li>
-      <li>新对话欢迎页：显示 Siri AI 图标、名称与介绍，并提供四个快捷入口。</li>
-      <li>新增写作与效率技能：写周报、列大纲、起标题、解释代码、译为英文。</li>
-      <li>保留多 Token 分组、慢响应切换、余额不足自动切换、Token 加密与防复制、操作手机与联网搜索技能。</li>
+      <li><b>1.4.0 新增长期记忆</b>：保存在应用数据目录，AI 可读写但不可删除；对 AI 说“记住…”会自动写入，用户可在「设置 → 长期记忆」编辑。</li>
+      <li><b>1.4.0 新增 DeepSeek 对话导入</b>：支持 DeepSeek 官方导出 ZIP、conversations.json 及常见 JSON 格式，选择对话导入后可继续聊天。</li>
+      <li>模型选择改为自定义底部面板：仅显示已下载的本地模型，并逐个列出所有 Token 分组里的在线模型；切换不再长时间卡住。</li>
+      <li>新增大圆角多行输入框（默认两行、随文字增高），上传/技能/语音/发送图标全部收入输入框；左边缘侧滑呼出侧边栏。</li>
+      <li>重做技能与麦克风图标；支持常规/开发/代码/聊天模式、每对话独立 Workspace、产物页与隐藏独立 AI 审阅。</li>
+      <li>喇叭按钮播放时变蓝，再按以渐弱方式停止；本地模型首轮确认弹窗；长按消息编辑/删除。</li>
+      <li>思考参数不被支持时自动改为「自动」并重试；限流/额度用尽等错误提供「重试」按钮；每 Token 分组可设置自动重试次数。</li>
+      <li>系统提示词默认英文并强化技能调用；修复「打开应用」误报不存在并支持模糊匹配；新增常见 AI API 错误自动识别与排错指南。</li>
     </ul>
   </div>
-  <p class="footer">Siri AI Cydia Repo · 由 jsDelivr（GitHub gh-pages）提供</p>
+  <p class="footer">Crimowa的源 · Siri AI Cydia Repo · GitHub Pages 提供</p>
 </div>
 </body>
 </html>
