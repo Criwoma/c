@@ -8,16 +8,16 @@ Components: main
 Description: Crimowa的源 Cydia Repo
 Homepage: https://cdn.jsdelivr.net/gh/Criwoma/c/
 Icon: https://cdn.jsdelivr.net/gh/Criwoma/c/CydiaIcon.png
-Date: Thu, 31 Dec 2026 11:19:03 +0000
+Date: Fri, 01 Jan 2027 07:37:23 +0000
 MD5Sum:
- 4c244b9d5d00f7a2632081662ef25e4d 2717 Packages
- 4a63df0d71f6150c7c217632593716b0 1505 Packages.gz
- 4d092f1d672753556ae3b2c9ae1cd5a9 1574 Packages.bz2
+ 33093b3c57fc316d6bc7ea02316a067f 2919 Packages
+ d8b6386fba9f3a0aa5ab7fc6d110bd1a 1656 Packages.gz
+ d5a678c091606eb481237bbb866c90bb 1681 Packages.bz2
 SHA1:
- e03dc98f41b185e1f93a53cd85f4d0aa58c858db 2717 Packages
- a046881389e25a4c074b130366c37b50dda85a20 1505 Packages.gz
- 0b2d7f75ca6357f4e834c4068f721ee5267cb504 1574 Packages.bz2
+ e3a05b8d5318a58f79f9412297e25e32bb48c84f 2919 Packages
+ ea21f5460d985ddeb2a584204da173179a89bc2d 1656 Packages.gz
+ 1c9ad46b9d4f221049d2616be1be1f842087c568 1681 Packages.bz2
 SHA256:
- 8427b78be55344ad27f5f5885a74480d08167d36770bf8792974d33573c1e4b6 2717 Packages
- 98a4823e30f44f62b11135e2aee99e1913b813be306d58689c5ef433d5e7aed7 1505 Packages.gz
- 9053fb425670e3278106e1fae573b8041ccfa63f7bc6a2b1e407f38648c864b2 1574 Packages.bz2
+ e9acd4e3e72dd7dea31ff4cd2e65ff8e86f575d8a227bb69c478fed534f2b540 2919 Packages
+ be8faaa2c0d142a72e8a26912b4ffc489d1f7b10798be58fc8d094fd29f71946 1656 Packages.gz
+ 3fb792d1b0e760e1605ef7e3a4be9442fcedc5724e03344e096fced817f81daa 1681 Packages.bz2
